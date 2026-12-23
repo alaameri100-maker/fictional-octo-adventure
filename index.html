@@ -4,7 +4,7 @@ button,input,select,textarea{font:inherit;padding:8px;margin:2px}nav{position:fi
 .c{border:1px solid gray;border-radius:6px;padding:8px;margin:8px 0}canvas,img{max-width:100%}table{border-collapse:collapse;white-space:nowrap}td,th{border:1px solid gray;padding:6px}#zoom{overflow:hidden;touch-action:none;border:1px solid gray;direction:ltr}#zoom table{transform-origin:0 0}</style>
 <h1>نظام الترصد الوبائي الذكي</h1><div>الأسبوع <input type="week" id="week"> <span id="net"></span></div><main id="main"></main>
 <nav><button onclick="show('img')">الصور</button><button onclick="show('rev')">المراجعة</button><button onclick="show('tot')">الإجماليات</button></nav>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script src="core.js"></script><script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script><script src="core.js"></script><script>
 let db,pages=[],view='img',all=false;const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
 const names='upper R.T.I|lower R.T.I|influenza-like illness|Severe acute respiratory infection|coronavirus|bloody diarrhoea (dysenteric)|Other Acute diarrhoea|Typhoid/paratyphoid fever|acute hepatitis A,B,C,E|Neonatal tetanus|Mumps|Malaria|meningococcal meningitis|Bilharziasis|cutaneous leishmaniasis|Rabies|Brucellosis|chickenpox|Scabies|Guinea worm'.split('|');
 const tx=(m,f)=>new Promise((ok,no)=>{const t=db.transaction('p',m),r=f(t.objectStore('p'));t.oncomplete=()=>ok(r.result);t.onerror=()=>no(t.error)});
